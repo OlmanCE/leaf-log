@@ -1,36 +1,83 @@
-This is a [Next.js](https://nextjs.org) project bootstrapped with [`create-next-app`](https://nextjs.org/docs/app/api-reference/cli/create-next-app).
+# LeafLog
 
-## Getting Started
+Catálogo de plantas construido con Next.js, Tailwind CSS, shadcn/ui y Supabase.
 
-First, run the development server:
+## Descripción
+
+LeafLog es una aplicación web de catálogo de plantas con dos áreas diferenciadas:
+
+- **Sección pública** — los usuarios pueden explorar, buscar y consultar fichas detalladas de plantas.
+- **Panel de administración** (`/admin`) — gestión completa del catálogo: crear, editar y eliminar registros de plantas.
+
+## Stack
+
+| Tecnología | Rol |
+|---|---|
+| [Next.js](https://nextjs.org/) | Framework full-stack (App Router) |
+| [Tailwind CSS](https://tailwindcss.com/) | Estilos utilitarios |
+| [shadcn/ui](https://ui.shadcn.com/) | Componentes de UI accesibles y personalizables |
+| [Supabase](https://supabase.com/) | Base de datos (PostgreSQL), autenticación y storage |
+
+## Diseño Mobile First
+
+La interfaz está diseñada partiendo del viewport móvil como base y escalando hacia pantallas más grandes. Todos los componentes y layouts siguen este enfoque.
+
+## Estructura del proyecto
+
+```
+leaf-log/
+├── app/
+│   ├── (public)/        # Rutas públicas del catálogo
+│   └── admin/           # Panel de administración (protegido)
+├── components/
+│   └── ui/              # Componentes shadcn/ui
+├── lib/
+│   └── supabase/        # Cliente y helpers de Supabase
+└── public/
+```
+
+## Primeros pasos
+
+### Requisitos
+
+- Node.js 18+
+- Una cuenta y proyecto en [Supabase](https://supabase.com/)
+
+### Instalación
+
+```bash
+git clone https://github.com/tu-usuario/leaf-log.git
+cd leaf-log
+npm install
+```
+
+### Variables de entorno
+
+Crea un archivo `.env.local` en la raíz del proyecto:
+
+```env
+NEXT_PUBLIC_SUPABASE_URL=https://tu-proyecto.supabase.co
+NEXT_PUBLIC_SUPABASE_ANON_KEY=tu-anon-key
+```
+
+### Desarrollo
 
 ```bash
 npm run dev
-# or
-yarn dev
-# or
-pnpm dev
-# or
-bun dev
 ```
 
-Open [http://localhost:3000](http://localhost:3000) with your browser to see the result.
+Abre [http://localhost:3000](http://localhost:3000) en tu navegador.
 
-You can start editing the page by modifying `app/page.tsx`. The page auto-updates as you edit the file.
+## Rutas principales
 
-This project uses [`next/font`](https://nextjs.org/docs/app/building-your-application/optimizing/fonts) to automatically optimize and load [Geist](https://vercel.com/font), a new font family for Vercel.
+| Ruta | Descripción |
+|---|---|
+| `/` | Catálogo público de plantas |
+| `/plantas/[slug]` | Ficha detallada de una planta |
+| `/admin` | Panel de administración (requiere autenticación) |
+| `/admin/plantas/nueva` | Crear nueva planta |
+| `/admin/plantas/[id]` | Editar planta existente |
 
-## Learn More
+## Licencia
 
-To learn more about Next.js, take a look at the following resources:
-
-- [Next.js Documentation](https://nextjs.org/docs) - learn about Next.js features and API.
-- [Learn Next.js](https://nextjs.org/learn) - an interactive Next.js tutorial.
-
-You can check out [the Next.js GitHub repository](https://github.com/vercel/next.js) - your feedback and contributions are welcome!
-
-## Deploy on Vercel
-
-The easiest way to deploy your Next.js app is to use the [Vercel Platform](https://vercel.com/new?utm_medium=default-template&filter=next.js&utm_source=create-next-app&utm_campaign=create-next-app-readme) from the creators of Next.js.
-
-Check out our [Next.js deployment documentation](https://nextjs.org/docs/app/building-your-application/deploying) for more details.
+MIT
