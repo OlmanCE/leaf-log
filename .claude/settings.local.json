@@ -1,0 +1,9 @@
+{
+  "permissions": {
+    "allow": [
+      "Bash(mv README.md ../README.md.bak)",
+      "Bash(npx create-next-app@latest . --typescript --tailwind --eslint --app --no-src-dir --import-alias \"@/*\" --turbopack --yes)",
+      "Bash(mv ../README.md.bak README.md)"
+    ]
+  }
+}
