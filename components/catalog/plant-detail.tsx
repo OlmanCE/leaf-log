@@ -6,13 +6,16 @@ import { Separator } from "@/components/ui/separator"
 import type { Plant } from "@/types/plant"
 
 const WHATSAPP_NUMBER = "50660708608"
+const SITE_URL = "https://leaf-log-zeta.vercel.app"
 
-function whatsappUrl(plantName: string) {
+function whatsappUrl(plantName: string, slug: string) {
+  const plantUrl = `${SITE_URL}/plantas/${slug}`
   const text = encodeURIComponent(
-    `Hola, quiero saber más información sobre ${plantName}`
+    `Hola, quiero saber más información sobre ${plantName}, la vi en el sitio web: ${plantUrl}`
   )
   return `https://wa.me/${WHATSAPP_NUMBER}?text=${text}`
 }
+
 
 const lightLabels: Record<Plant["light"], string> = {
   "pleno-sol": "Pleno sol",
@@ -81,7 +84,7 @@ export function PlantDetail({ plant }: { plant: Plant }) {
           </dl>
 
           <Button
-            render={<a href={whatsappUrl(plant.name)} target="_blank" rel="noopener noreferrer" />}
+            render={<a href={whatsappUrl(plant.name, plant.slug)} target="_blank" rel="noopener noreferrer" />}
             size="lg"
             className="mt-2 w-full bg-green-600 hover:bg-green-700 text-white"
           >
