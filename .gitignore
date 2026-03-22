@@ -24,6 +24,14 @@
 .DS_Store
 *.pem
 
+# Windows
+Thumbs.db
+desktop.ini
+
+# Editors
+.vscode/
+.idea/
+
 # debug
 npm-debug.log*
 yarn-debug.log*
