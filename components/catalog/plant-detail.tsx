@@ -1,7 +1,18 @@
 import Image from "next/image"
+import { MessageCircle } from "lucide-react"
 import { Badge } from "@/components/ui/badge"
+import { Button } from "@/components/ui/button"
 import { Separator } from "@/components/ui/separator"
 import type { Plant } from "@/types/plant"
+
+const WHATSAPP_NUMBER = "50660708608"
+
+function whatsappUrl(plantName: string) {
+  const text = encodeURIComponent(
+    `Hola, quiero saber más información sobre ${plantName}`
+  )
+  return `https://wa.me/${WHATSAPP_NUMBER}?text=${text}`
+}
 
 const lightLabels: Record<Plant["light"], string> = {
   "pleno-sol": "Pleno sol",
@@ -68,6 +79,15 @@ export function PlantDetail({ plant }: { plant: Plant }) {
               <dd>{wateringLabels[plant.watering]}</dd>
             </div>
           </dl>
+
+          <Button
+            render={<a href={whatsappUrl(plant.name)} target="_blank" rel="noopener noreferrer" />}
+            size="lg"
+            className="mt-2 w-full bg-green-600 hover:bg-green-700 text-white"
+          >
+            <MessageCircle />
+            Consultar sobre esta planta
+          </Button>
         </div>
       </div>
     </article>
