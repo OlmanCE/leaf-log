@@ -1,0 +1,397 @@
+.scene {
+  position: relative;
+  min-height: 100vh;
+  min-height: 100dvh;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  /* Franja superior libre para que pase el trineo sin tapar la carta */
+  padding: clamp(5rem, 14vh, 8rem) 1rem 2.5rem;
+  overflow: hidden;
+  background:
+    radial-gradient(ellipse at top, #24503a 0%, transparent 60%),
+    radial-gradient(ellipse at bottom, #0c2216 0%, transparent 70%),
+    #133423;
+  color: #2b2118;
+}
+
+.snow {
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+}
+
+.snow span {
+  position: absolute;
+  top: -10px;
+  border-radius: 9999px;
+  background: #fff;
+  animation-name: fall;
+  animation-timing-function: linear;
+  animation-iteration-count: infinite;
+}
+
+@keyframes fall {
+  to {
+    transform: translate(var(--drift), 105vh);
+  }
+}
+
+.card {
+  position: relative;
+  z-index: 1;
+  width: 100%;
+  max-width: 30rem;
+  padding: 2.5rem 2rem 2.25rem;
+  text-align: center;
+  background: linear-gradient(180deg, #fffaf0 0%, #f8efdd 100%);
+  border-radius: 1.25rem;
+  box-shadow:
+    0 0 0 1px rgba(184, 137, 59, 0.35),
+    0 0 0 8px #fffaf0,
+    0 0 0 9px rgba(184, 137, 59, 0.45),
+    0 30px 60px -20px rgba(0, 0, 0, 0.6);
+  animation: rise 1.1s cubic-bezier(0.2, 0.8, 0.2, 1) both;
+}
+
+@keyframes rise {
+  from {
+    opacity: 0;
+    transform: translateY(24px) scale(0.98);
+  }
+}
+
+.wreath {
+  width: 6.5rem;
+  height: 6.5rem;
+  margin: 0 auto 1rem;
+  animation: sway 6s ease-in-out infinite;
+}
+
+@keyframes sway {
+  50% {
+    transform: rotate(4deg);
+  }
+}
+
+.eyebrow {
+  font-size: 0.75rem;
+  letter-spacing: 0.25em;
+  text-transform: uppercase;
+  color: #8a6a35;
+}
+
+.title {
+  margin-top: 0.35rem;
+  font-size: clamp(2.4rem, 9vw, 3.4rem);
+  font-style: italic;
+  font-weight: 700;
+  line-height: 1.05;
+  color: #9e2a2b;
+}
+
+.divider {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 0.75rem;
+  margin: 1.25rem auto;
+}
+
+.divider span {
+  width: 3.5rem;
+  height: 1px;
+  background: #b8893b;
+}
+
+.divider svg {
+  width: 1rem;
+  height: 1rem;
+  fill: #2f6b45;
+}
+
+.message {
+  display: grid;
+  gap: 0.9rem;
+  font-size: 1.02rem;
+  line-height: 1.7;
+  color: #3d3026;
+}
+
+.signature {
+  margin-top: 1.75rem;
+  font-style: italic;
+  font-size: 1.05rem;
+  color: #5b4632;
+}
+
+.signature strong {
+  display: inline-block;
+  margin-top: 0.2rem;
+  font-size: 1.35rem;
+  font-weight: 700;
+  color: #2f6b45;
+}
+
+/* ───────────── Cielo: luna, Santa y renos ───────────── */
+
+.sky {
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+}
+
+.moon {
+  position: absolute;
+  top: clamp(0.9rem, 3vh, 2.5rem);
+  right: clamp(1rem, 6vw, 6rem);
+  width: clamp(2.6rem, 6vw, 4.5rem);
+  aspect-ratio: 1;
+  border-radius: 9999px;
+  background: radial-gradient(circle at 40% 40%, #fff8e1, #f1dca6 70%);
+  box-shadow: 0 0 40px 10px rgba(255, 240, 200, 0.25);
+}
+
+.sleighTrack {
+  position: absolute;
+  top: clamp(1rem, 4vh, 2.5rem);
+  left: 0;
+  width: max-content;
+  animation: fly 16s linear 1.5s infinite both;
+}
+
+.sleigh {
+  display: block;
+  width: clamp(11.5rem, 26vw, 17rem);
+  animation: bob 2.4s ease-in-out infinite;
+  /* Contorno oscuro para que se lea al pasar frente a la luna */
+  filter: drop-shadow(0 0 1px #0f2a1b) drop-shadow(0 0 1px #0f2a1b)
+    drop-shadow(0 0 6px rgba(255, 240, 200, 0.3));
+}
+
+/* Cruza de izquierda a derecha subiendo un poco, luego pausa antes de volver */
+@keyframes fly {
+  0% {
+    transform: translate(-100%, 18px);
+  }
+  70% {
+    transform: translate(calc(100vw + 10%), -10px);
+  }
+  100% {
+    transform: translate(calc(100vw + 10%), -10px);
+  }
+}
+
+@keyframes bob {
+  50% {
+    transform: translateY(-5px) rotate(-1.5deg);
+  }
+}
+
+.reindeer {
+  transform-box: fill-box;
+  transform-origin: center;
+  animation: gallop 0.6s ease-in-out infinite alternate;
+}
+
+@keyframes gallop {
+  to {
+    translate: 0 -2px;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .snow {
+    display: none;
+  }
+  .sleighTrack {
+    animation: none;
+    transform: translateX(8vw);
+  }
+  .sleigh,
+  .reindeer {
+    animation: none;
+  }
+  .card,
+  .wreath {
+    animation: none;
+  }
+}
+
+/* ───────────── Sobre ───────────── */
+
+.envelopeStage {
+  position: relative;
+  z-index: 1;
+  display: flex;
+  justify-content: center;
+  width: 100%;
+}
+
+.envelope {
+  position: relative;
+  width: min(86vw, 22rem);
+  aspect-ratio: 3 / 2;
+  perspective: 1200px;
+  cursor: pointer;
+  border: 0;
+  padding: 0;
+  background: none;
+  filter: drop-shadow(0 25px 30px rgba(0, 0, 0, 0.45));
+  animation: rise 1s cubic-bezier(0.2, 0.8, 0.2, 1) both, float 4s ease-in-out 1s infinite;
+  transition: opacity 0.7s ease, transform 0.7s ease;
+}
+
+.envelope:focus-visible {
+  outline: 3px solid #e9c46a;
+  outline-offset: 8px;
+  border-radius: 10px;
+}
+
+@keyframes float {
+  50% {
+    transform: translateY(-6px);
+  }
+}
+
+.envelope > span {
+  position: absolute;
+}
+
+.envBack {
+  inset: 0;
+  border-radius: 10px;
+  background: #d9c59c;
+}
+
+.envPaper {
+  left: 7%;
+  right: 7%;
+  top: 6%;
+  bottom: 6%;
+  z-index: 1;
+  display: flex;
+  align-items: flex-start;
+  justify-content: center;
+  padding-top: 12%;
+  border-radius: 6px;
+  background: linear-gradient(180deg, #fffaf0, #f8efdd);
+  transition: transform 0.9s cubic-bezier(0.3, 0.7, 0.2, 1) 0.55s;
+}
+
+.envPaperTitle {
+  font-size: 1.6rem;
+  font-style: italic;
+  font-weight: 700;
+  color: #9e2a2b;
+}
+
+.envFront {
+  inset: 0;
+  z-index: 2;
+  border-radius: 10px;
+  background: linear-gradient(160deg, #f6ead1, #ead9b5);
+  clip-path: polygon(0 0, 50% 52%, 100% 0, 100% 100%, 0 100%);
+}
+
+.envFlap {
+  top: 0;
+  left: 0;
+  right: 0;
+  height: 58%;
+  z-index: 3;
+  background: linear-gradient(180deg, #e8d6ae, #dcc597);
+  clip-path: polygon(0 0, 100% 0, 50% 100%);
+  border-radius: 10px 10px 0 0;
+  transform-origin: top center;
+  transition:
+    transform 0.6s cubic-bezier(0.4, 0, 0.2, 1),
+    z-index 0s linear 0.3s;
+}
+
+.envSeal {
+  top: calc(58% - 1.5rem);
+  left: calc(50% - 1.5rem);
+  z-index: 4;
+  width: 3rem;
+  height: 3rem;
+  display: grid;
+  place-items: center;
+  border-radius: 9999px;
+  background: radial-gradient(circle at 35% 30%, #c9393e, #8f1f24 70%);
+  box-shadow:
+    0 0 0 3px rgba(143, 31, 36, 0.35),
+    0 4px 8px rgba(0, 0, 0, 0.3);
+  transition: opacity 0.3s ease, transform 0.3s ease;
+}
+
+.envSeal svg {
+  width: 1.3rem;
+  height: 1.3rem;
+  fill: #f3d9a4;
+}
+
+.envHint {
+  text-align: center;
+  font-size: 0.95rem;
+  line-height: 1.6;
+  color: #e8dcc2;
+  animation: rise 1s ease 0.4s both;
+  transition: opacity 0.4s ease;
+}
+
+.envHint strong {
+  color: #f3d9a4;
+}
+
+/* Abriendo: se rompe el sello, se abre la solapa y sale la carta */
+[data-stage="opening"] .envelope,
+[data-stage="revealing"] .envelope {
+  animation: none;
+  cursor: default;
+}
+
+[data-stage="opening"] .envSeal,
+[data-stage="revealing"] .envSeal {
+  opacity: 0;
+  transform: scale(1.4);
+}
+
+[data-stage="opening"] .envFlap,
+[data-stage="revealing"] .envFlap {
+  transform: rotateX(180deg);
+  z-index: 0;
+}
+
+[data-stage="opening"] .envPaper,
+[data-stage="revealing"] .envPaper {
+  transform: translateY(-62%);
+}
+
+[data-stage="opening"] .envHint,
+[data-stage="revealing"] .envHint {
+  opacity: 0;
+}
+
+/* Revelando: el sobre se aleja y aparece la carta completa encima */
+[data-stage="revealing"] .envelope {
+  opacity: 0;
+  transform: translateY(40px) scale(0.92);
+}
+
+.envWrap,
+.envOverlay {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 1.75rem;
+}
+
+/* Mientras aparece la carta, el sobre queda fijo al centro y se desvanece encima */
+.envOverlay {
+  position: fixed;
+  inset: 0;
+  z-index: 5;
+  justify-content: center;
+  pointer-events: none;
+}

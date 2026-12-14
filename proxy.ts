@@ -4,6 +4,24 @@ import { type NextRequest, NextResponse } from "next/server"
 export async function proxy(request: NextRequest) {
   const { pathname } = request.nextUrl
 
+  // Subdominio temporal de Navidad (feliznavidad.eymiplantas.com):
+  // la raíz muestra la carta y cualquier otra ruta vuelve a ella.
+  const host = request.headers.get("host") ?? ""
+  if (host.startsWith("feliznavidad.")) {
+    if (pathname === "/") {
+      const url = request.nextUrl.clone()
+      url.pathname = "/navidad"
+      return NextResponse.rewrite(url)
+    }
+    const allowed = ["/navidad", "/icon", "/apple-icon"]
+    if (!allowed.some((p) => pathname.startsWith(p))) {
+      const url = request.nextUrl.clone()
+      url.pathname = "/"
+      return NextResponse.redirect(url)
+    }
+    return NextResponse.next()
+  }
+
   let supabaseResponse = NextResponse.next({ request })
 
   const supabase = createServerClient(
